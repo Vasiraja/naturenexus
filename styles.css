@@ -292,6 +292,13 @@ select {
   background: #cbd6d0;
 }
 
+.hero-photo::after {
+  position: absolute;
+  inset: 50% 0 0;
+  background: linear-gradient(transparent, #071a1ab8);
+  content: '';
+}
+
 .hero-photo img {
   display: block;
   width: 100%;
@@ -306,14 +313,13 @@ select {
 }
 
 .hero-photo-tag {
-  position: static;
+  position: absolute;
+  z-index: 2;
+  bottom: 42px;
+  left: 23px;
   display: flex;
   align-items: center;
   gap: 11px;
-  margin-top: 0;
-  padding: 11px 16px;
-  border-radius: 0 0 4px 4px;
-  background: var(--ink);
   color: white;
 }
 
