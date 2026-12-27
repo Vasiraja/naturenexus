@@ -289,37 +289,30 @@ select {
   height: 460px;
   overflow: hidden;
   border-radius: 4px;
-  background: #cbd6d0;
-}
-
-.hero-photo::after {
-  position: absolute;
-  inset: 50% 0 0;
-  background: linear-gradient(transparent, #071a1ab8);
-  content: '';
+  background: #e8eee8;
 }
 
 .hero-photo img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 52% 49%;
-  transition: transform 1s cubic-bezier(.2, .7, .2, 1);
+  object-fit: contain;
+  object-position: center;
+  transition: filter 1s cubic-bezier(.2, .7, .2, 1);
 }
 
 .hero-visual:hover .hero-photo img {
-  transform: scale(1.035);
+  filter: saturate(1.04);
 }
 
 .hero-photo-tag {
-  position: absolute;
-  z-index: 2;
-  bottom: 42px;
-  left: 23px;
+  position: static;
   display: flex;
   align-items: center;
   gap: 11px;
+  padding: 11px 16px;
+  border-radius: 0 0 4px 4px;
+  background: var(--ink);
   color: white;
 }
 
@@ -715,24 +708,25 @@ select {
 
 .approach-image {
   position: relative;
+  display: flex;
+  flex-direction: column;
   height: 425px;
+  background: #142721;
 }
 
 .approach-image>img {
   display: block;
   width: 100%;
-  height: 100%;
-  border-radius: 4px;
+  height: auto;
+  min-height: 0;
+  flex: 1;
   filter: saturate(.82);
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
 }
 
 .image-label {
-  position: absolute;
-  right: 16px;
-  bottom: 16px;
-  left: 16px;
+  position: static;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -785,7 +779,10 @@ select {
 
 .gallery-item {
   position: relative;
+  display: flex;
+  min-height: 0;
   min-width: 0;
+  flex-direction: column;
   overflow: hidden;
   padding: 0;
   border: 0;
@@ -802,14 +799,16 @@ select {
 .gallery-item img {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  min-height: 0;
+  flex: 1;
   filter: saturate(.78);
-  object-fit: cover;
-  transition: transform .5s, filter .5s;
+  object-fit: contain;
+  background: #e8eee8;
+  transition: filter .5s;
 }
 
 .gallery-item:hover img {
-  transform: scale(1.045);
   filter: saturate(.96);
 }
 
@@ -826,14 +825,12 @@ select {
 }
 
 .gallery-caption {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
+  position: static;
   display: grid;
   grid-template-columns: 1fr 22px;
-  padding: 35px 14px 12px;
-  background: linear-gradient(transparent, #071a1ae0);
+  margin-top: auto;
+  padding: 10px 14px;
+  background: var(--ink);
   color: white;
 }
 
